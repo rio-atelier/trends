@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F3F7FD">
+<title>最近のはやり</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app-icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="app-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Pearl Blue Bunny — Official shared design tokens (02_TOKENS/design-tokens.css) ===== */
+:root{
+  --pbb-pearl-white:#F9FAFE; --pbb-snow-white:#FFFFFF; --pbb-pearl-blue:#A9BFE8; --pbb-royal-mist-blue:#829ED2;
+  --pbb-ice-blue:#E7EFFB; --pbb-powder-blue:#D6E3F6; --pbb-soft-lavender:#DCD6F0; --pbb-rose-mist:#EBD5E0;
+  --pbb-pearl-silver:#DCE2EC; --pbb-champagne-gold:#D8C49D; --pbb-cloud-gray:#EEF1F7; --pbb-deep-blue-gray:#53627F;
+  --pbb-muted-blue-gray:#8995AA; --pbb-light-gray:#AAB2C1; --pbb-soft-border:#DFE6F2; --pbb-rabbit-card:#FEFBFF;
+  --pbb-gradient-blue:linear-gradient(135deg,#B8CBEE 0%,#91ACDF 100%);
+  --pbb-gradient-background:linear-gradient(180deg,#FFFFFF 0%,#F3F7FD 100%);
+  --pbb-gradient-lavender:linear-gradient(135deg,#E8E2F5 0%,#D8D9F1 100%);
+  --pbb-font-sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --pbb-font-login-heading:"Shippori Mincho","Noto Serif JP",serif;
+  --pbb-size-primary-value:18px; --pbb-size-primary-value-weight:500; --pbb-size-secondary-number:11px;
+  --pbb-size-card-heading:11.5px; --pbb-size-todo-item:11.5px; --pbb-size-notice-body:11.5px; --pbb-size-notice-date:11px;
+  --pbb-size-report-body:11px; --pbb-size-supplement:10.5px; --pbb-size-date-pill:10.5px;
+  --pbb-size-badge-heading:10px; --pbb-size-badge-supplement:9px; --pbb-size-tab-label:11px;
+  --pbb-size-login-input:14px; --pbb-size-login-button:14px; --pbb-size-login-description:12px; --pbb-size-login-heading:19px;
+}
+/* ===== Base ===== */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--pbb-font-sans);background:var(--pbb-gradient-background);color:var(--pbb-deep-blue-gray);min-height:100vh;min-height:100dvh}
+.hidden{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 10px 40px}
+h1.app-title{font-size:22px;font-weight:700;letter-spacing:.05em;color:var(--pbb-deep-blue-gray);margin:2px 4px 2px}
+.sub{font-size:var(--pbb-size-login-description);color:var(--pbb-muted-blue-gray);margin:0 4px}
+.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--pbb-champagne-gold),transparent);margin:10px 0 12px;opacity:.8}
+/* Card: #FEFBFF flat, no glass / no gradient (SPEC: うさぎ色). Double frame per SPEC §7 */
+.card{background:var(--pbb-rabbit-card);border:1.5px solid #D5DBF5;border-radius:20px;padding:9px 12px 8px;margin-bottom:12px;box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 0 0 4.5px #DCE4F7,0 4px 14px rgba(131,158,210,.07)}
+.label{font-size:15px;font-weight:700;color:var(--pbb-deep-blue-gray);letter-spacing:.05em;margin:4px 0 10px}
+.label::after{content:'';display:block;height:1px;background:linear-gradient(90deg,var(--pbb-champagne-gold),transparent);margin-top:5px;opacity:.7}
+.note{font-size:var(--pbb-size-report-body);color:var(--pbb-muted-blue-gray);line-height:1.7}
+.err{font-size:13px;color:#A8556F;line-height:1.6}
+button{font-family:inherit}
+button.main{min-height:44px;padding:0 22px;border-radius:22px;background:linear-gradient(180deg,#CDDDF7 0%,#AEC6EF 42%,#91ACDF 100%);color:#fff;border:1px solid rgba(130,158,210,.6);font-weight:700;font-size:14px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 12px rgba(120,158,210,.25);text-shadow:0 1px 1px rgba(90,120,190,.25)}
+button.main:active{transform:scale(.97)}
+button.main:disabled{background:var(--pbb-soft-border);color:#93A1BC;box-shadow:none;text-shadow:none;cursor:default;transform:none}
+button.ghost{min-height:44px;padding:0 18px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF,#F2F7FD);border:1px solid #B9CBEA;color:#3D4E78;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 2px 8px rgba(120,158,210,.12)}
+button.ghost:active{transform:scale(.97);background:var(--pbb-powder-blue)}
+button.ghost:disabled{opacity:.5;cursor:default;transform:none}
+.linkbtn{background:none;border:none;color:var(--pbb-royal-mist-blue);font-weight:700;font-size:13px;cursor:pointer;padding:8px 10px;border-radius:999px}
+.linkbtn:active{background:var(--pbb-ice-blue)}
+/* Inputs: pearl-glass style is for input fields only */
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=password],input[type=search],textarea{width:100%;padding:11px 12px;border:1px solid var(--pbb-soft-border);border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(231,239,251,.55) 55%,rgba(255,255,255,.9) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,1),inset 0 2px 6px rgba(131,158,210,.12),0 1px 3px rgba(131,158,210,.08);color:var(--pbb-deep-blue-gray);font-family:inherit;font-size:16px;margin-bottom:10px;-webkit-appearance:none;appearance:none}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
+input::placeholder,textarea::placeholder{color:var(--pbb-muted-blue-gray)}
+input:focus,textarea:focus{border-color:var(--pbb-royal-mist-blue);box-shadow:0 0 0 3px rgba(130,158,210,.16),inset 0 2px 5px rgba(131,158,210,.09);outline:none}
+label.flabel{font-size:12px;color:var(--pbb-muted-blue-gray);display:block;margin:0 0 3px 2px;font-weight:700}
+.empty{text-align:center;padding:18px 8px}
+.empty img{width:130px;max-width:50%;opacity:.95}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--pbb-powder-blue);border-top-color:var(--pbb-royal-mist-blue);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.auth-head{font-family:var(--pbb-font-login-heading);font-size:var(--pbb-size-login-heading);font-weight:600;color:var(--pbb-deep-blue-gray);letter-spacing:.06em;margin:6px 0 4px;text-align:center}
+.auth-mascot{display:block;width:120px;margin:6px auto 0}
+input.auth-in{font-size:var(--pbb-size-login-input)}
+button.auth-btn{font-size:var(--pbb-size-login-button);width:100%}
+.loading{text-align:center;padding:60px 8px}
+/* ===== 最近のはやり（読み取り専用） ===== */
+.updated-line{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:var(--pbb-deep-blue-gray);margin:2px 4px 0}
+.updated-line svg{flex:none}
+.genre-nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px}
+.gchip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(131,158,210,.18);color:var(--pbb-deep-blue-gray);font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(120,110,200,.10);font-family:inherit}
+.gchip:active{transform:scale(.96)}
+.gchip svg{flex:none}
+.genre-sec{margin-top:26px;scroll-margin-top:12px}
+.genre-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.genre-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.genre-name{font-size:18px;font-weight:700;line-height:1.25;color:var(--pbb-deep-blue-gray);margin:0}
+.genre-sub{font-size:12px;line-height:1.3;color:var(--pbb-muted-blue-gray);margin:0}
+.tgrid{display:grid;gap:0;grid-template-columns:1fr}
+@media (min-width:480px){.tgrid{grid-template-columns:1fr 1fr;gap:0 12px}}
+.tcard{background:var(--pbb-rabbit-card);border:1.5px solid #D5DBF5;border-radius:20px;padding:13px 14px 12px;margin-bottom:12px;box-shadow:inset 0 0 0 3px #FFFFFF,inset 0 0 0 4.5px #DCE4F7,0 4px 14px rgba(131,158,210,.07)}
+.ttitle{font-size:17px;font-weight:700;line-height:1.45;color:var(--pbb-deep-blue-gray);margin:0;word-break:break-word}
+.treason{font-size:15px;line-height:1.7;color:#655F8F;margin:6px 0 0;word-break:break-word}
+.srclink{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-top:10px;padding:5px 13px;border-radius:999px;background:#EEF3FF;color:#5B8DD9;font-size:13px;font-weight:500;text-decoration:none;max-width:100%}
+.srclink:active{background:var(--pbb-powder-blue)}
+.srclink .sname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srclink svg{flex:none}
+.genre-empty{font-size:13px;color:var(--pbb-muted-blue-gray);line-height:1.7;margin:0 2px}
+.foot-note{text-align:center;font-size:12px;color:var(--pbb-muted-blue-gray);margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- ===== セッション復元中（復元が終わるまでこれだけを表示する） ===== -->
+  <div id="viewLoading">
+    <div class="loading">
+      <img class="auth-mascot" src="assets/mascot.png" alt="">
+      <p class="note" style="margin-top:16px"><span class="spin"></span>セッションを復元しています…</p>
+    </div>
+  </div>
+
+  <!-- ===== ログイン ===== -->
+  <div id="viewAuth" class="hidden">
+    <img class="auth-mascot" src="assets/mascot.png" alt="Pearl Blue Bunny マスコット">
+    <p class="auth-head">最近のはやり</p>
+    <p class="sub" style="text-align:center;margin-bottom:14px">ログインして、最近のはやりを開いてください。</p>
+    <div class="card">
+      <p class="label">ログイン</p>
+      <label class="flabel">メールアドレス</label>
+      <input type="email" class="auth-in" id="authEmail" autocomplete="email">
+      <label class="flabel">パスワード</label>
+      <input type="password" class="auth-in" id="authPass" autocomplete="current-password">
+      <button class="main auth-btn" id="authSignIn">ログイン</button>
+      <p class="note" style="margin-top:10px">このアプリは新規登録を受け付けていません。アカウントをお持ちの方のみログインできます。</p>
+      <p class="err" id="authMsg" style="margin-top:6px"></p>
+    </div>
+  </div>
+
+  <!-- ===== アプリ本体（読み取り専用） ===== -->
+  <div id="viewApp" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><h1 class="app-title">最近のはやり</h1><p class="sub">ジャンル別・いまのはやり</p></div>
+      <button class="linkbtn" id="authSignOut" type="button">ログアウト</button>
+    </div>
+    <div class="goldline"></div>
+
+    <p class="updated-line">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#F0A8C8" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span id="updatedAt">いまのはやりを集めているところ</span>
+    </p>
+    <nav class="genre-nav hidden" id="genreNav" aria-label="ジャンル"></nav>
+    <p class="err hidden" id="listErr"></p>
+    <div id="listBody"></div>
+    <p class="foot-note">カードの出典リンクから元の記事やページに飛べるよ</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   CONFIG — 家計簿・レシピと同一プロジェクト（publishable key は公開キー）
+   ============================================================ */
+const SUPABASE_URL = "https://hydseptrtohtsztgpyti.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_bXn_JSST8lKaN1lYHzzxWw_KxjJAFg1";
+
+/* ---------- ユーティリティ ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('gesturechange', e => e.preventDefault());
+
+/* ---------- ジャンル定義（現行スペース App.tsx の GENRE_META と同一の文言・色・順序） ---------- */
+const ICON_ATTRS = 'fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const GENRES = [
+  { key: 'muse',    label: 'Muse界隈', sub: '新しい活用法・話題のスペース', chipBg: '#DCEEFF', iconColor: '#5B8DD9',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" stroke="#5B8DD9" ' + ICON_ATTRS + '><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>' },
+  { key: 'zeta',    label: 'zeta界隈', sub: '人気作・制作のコツ', chipBg: '#E6E0FF', iconColor: '#8578D6',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" stroke="#8578D6" ' + ICON_ATTRS + '><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>' },
+  { key: 'sns',     label: 'SNS全般', sub: 'SNSでいまバズってるもの', chipBg: '#D8EFFF', iconColor: '#5493D6',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" stroke="#5493D6" ' + ICON_ATTRS + '><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3L8 21"/><path d="M16 3l-2 18"/></svg>' },
+  { key: 'fashion', label: '服装', sub: '今季のトレンドアイテム', chipBg: '#E2E4FF', iconColor: '#767FD2',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" stroke="#767FD2" ' + ICON_ATTRS + '><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>' },
+  { key: 'makeup',  label: 'メイク', sub: '今季のメイクトレンド', chipBg: '#EEE1FF', iconColor: '#9A7FD0',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" stroke="#9A7FD0" ' + ICON_ATTRS + '><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L17 10l-3-3 4.4-4.4z"/><path d="M14.5 9.5l-5.6 5.6a4.6 4.6 0 0 1-5.4 1.2L2 21l4.7-1.5a4.6 4.6 0 0 1 1.2-5.4l5.6-5.6"/></svg>' },
+  { key: 'music',   label: '曲', sub: 'いまバズってる曲', chipBg: '#DDE8FF', iconColor: '#6486D8',
+    icon: '<svg width="18" height="18" viewBox="0 0 24 24" stroke="#6486D8" ' + ICON_ATTRS + '><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' }
+];
+const GENRE_KEYS = GENRES.map(g => g.key);
+
+/* ---------- 状態 ---------- */
+let items = [];            // trend_items テーブルの行（DBのカラム名のまま）
+let lastRefreshedAt = null; // trend_meta の 'last_refreshed_at'（ISO文字列）
+
+/* ============================================================
+   認証ストレージ — 家計簿・レシピから複製（DB名 'ledger-app' / ストア 'kv'、
+   セッションキーは supabase-js 既定のまま＝家計簿・レシピと同一になる）
+   ============================================================ */
+const idbStore = {
+  db: null,
+  open(){ return new Promise((res, rej) => {
+    if(this.db) return res(this.db);
+    const rq = indexedDB.open('ledger-app', 1);
+    rq.onupgradeneeded = () => { rq.result.createObjectStore('kv'); };
+    rq.onsuccess = () => { this.db = rq.result; res(this.db); };
+    rq.onerror = () => rej(rq.error);
+  }); },
+  async getItem(key){
+    try{ const db = await this.open();
+      const v = await new Promise((res, rej) => { const rq = db.transaction('kv').objectStore('kv').get(key); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => rej(rq.error); });
+      if(v != null) return v;
+    }catch(e){}
+    try{ return localStorage.getItem(key); }catch(e){ return null; }
+  },
+  async setItem(key, value){
+    try{ localStorage.setItem(key, value); }catch(e){}
+    try{ const db = await this.open();
+      await new Promise((res, rej) => { const rq = db.transaction('kv','readwrite').objectStore('kv').put(value, key); rq.onsuccess = () => res(); rq.onerror = () => rej(rq.error); });
+    }catch(e){}
+  },
+  async removeItem(key){
+    try{ localStorage.removeItem(key); }catch(e){}
+    try{ const db = await this.open();
+      await new Promise((res, rej) => { const rq = db.transaction('kv','readwrite').objectStore('kv').delete(key); rq.onsuccess = () => res(); rq.onerror = () => rej(rq.error); });
+    }catch(e){}
+  }
+};
+let sb = null, sbUser = null;
+if(window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY){
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storage: idbStore, persistSession: true, autoRefreshToken: true } });
+}
+
+/* ============================================================
+   データ読み取り（trend_items / trend_meta の select のみ。
+   このアプリは読み取り専用で、書き込みは一切行わない）
+   ============================================================ */
+async function loadAll(){
+  const [ri, rm] = await Promise.all([
+    sb.from('trend_items').select('*').order('position', { ascending: true }).order('id', { ascending: true }),
+    sb.from('trend_meta').select('value').eq('key', 'last_refreshed_at').limit(1)
+  ]);
+  if(ri.error) throw ri.error;
+  if(rm.error) throw rm.error;
+  items = ri.data || [];
+  lastRefreshedAt = (rm.data && rm.data.length && rm.data[0].value) ? rm.data[0].value : null;
+}
+function itemsByGenre(){
+  const grouped = {};
+  GENRE_KEYS.forEach(k => { grouped[k] = []; });
+  items.forEach(it => { if(grouped[it.genre]) grouped[it.genre].push(it); });
+  GENRE_KEYS.forEach(k => grouped[k].sort((a, b) => (a.position - b.position) || (a.source_id || 0) - (b.source_id || 0)));
+  return grouped;
+}
+/* 現行スペース formatRefreshedAt と同一の整形（Asia/Tokyo） */
+function formatRefreshedAt(iso){
+  const d = new Date(iso);
+  if(Number.isNaN(d.getTime())) return String(iso || '');
+  return new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric',
+    weekday: 'short', hour: 'numeric', minute: '2-digit'
+  }).format(d);
+}
+
+/* ============================================================
+   描画
+   ============================================================ */
+function trendCard(it){
+  return '<article class="tcard">' +
+    '<h3 class="ttitle">' + esc(it.title) + '</h3>' +
+    '<p class="treason">' + esc(it.reason) + '</p>' +
+    '<a class="srclink" href="' + esc(it.source_url) + '" target="_blank" rel="noreferrer">' +
+      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>' +
+      '<span class="sname">出典：' + esc(it.source_name) + '</span>' +
+    '</a>' +
+  '</article>';
+}
+function renderTrends(){
+  $('listErr').classList.add('hidden');
+  $('updatedAt').textContent = lastRefreshedAt
+    ? formatRefreshedAt(lastRefreshedAt) + ' 時点のはやり'
+    : 'いまのはやりを集めているところ';
+  const grouped = itemsByGenre();
+  const total = items.length;
+  if(!total){
+    $('genreNav').classList.add('hidden');
+    $('genreNav').innerHTML = '';
+    $('listBody').innerHTML = '<div class="card" style="margin-top:14px"><div class="empty"><img src="assets/mascot.png" alt=""><p class="note">まだトレンドが入っていないよ。</p></div></div>';
+    return;
+  }
+  $('genreNav').innerHTML = GENRES.map(g =>
+    '<button type="button" class="gchip" data-g="' + g.key + '" style="background:' + g.chipBg + '">' + g.icon + esc(g.label) + '</button>'
+  ).join('');
+  $('genreNav').classList.remove('hidden');
+  $('genreNav').querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+    const el = document.getElementById('genre-' + b.dataset.g);
+    if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('listBody').innerHTML = GENRES.map(g => {
+    const rows = grouped[g.key];
+    const head = '<div class="genre-head">' +
+      '<span class="genre-ic" style="background:' + g.chipBg + '">' + g.icon + '</span>' +
+      '<div><h2 class="genre-name">' + esc(g.label) + '</h2><p class="genre-sub">' + esc(g.sub) + '</p></div>' +
+    '</div>';
+    const body = rows.length
+      ? '<div class="tgrid">' + rows.map(trendCard).join('') + '</div>'
+      : '<p class="genre-empty">このジャンルはまだありません。</p>';
+    return '<section class="genre-sec" id="genre-' + g.key + '">' + head + body + '</section>';
+  }).join('');
+}
+
+/* ============================================================
+   認証・起動
+   セッション復元が終わるまでは「復元中」表示のみとし、ログイン画面も
+   データも出さない。未ログインと確定した時だけログイン画面を出す。
+   データ取得は復元完了後にのみ開始する。
+   エラー時は勝手にサインアウトしない（レシピと同方針）。
+   ============================================================ */
+function showAuth(){
+  $('viewLoading').classList.add('hidden');
+  $('viewAuth').classList.remove('hidden');
+  $('viewApp').classList.add('hidden');
+}
+async function boot(){
+  if(!sb){ showAuth(); $('authMsg').textContent = '接続の初期化に失敗しました。通信環境を確認して、ページを開き直してください。'; return; }
+  if(!sbUser){ showAuth(); return; }
+  $('viewLoading').classList.add('hidden');
+  $('viewAuth').classList.add('hidden');
+  $('viewApp').classList.remove('hidden');
+  $('listBody').innerHTML = '<div class="card" style="margin-top:14px"><p class="note"><span class="spin"></span>読み込んでいます…</p></div>';
+  try{
+    await loadAll();
+  }catch(e){
+    $('listBody').innerHTML = '<div class="card" style="margin-top:14px"><div class="empty"><img src="assets/mascot.png" alt=""><p class="err">データの読み込みに失敗しました: ' + esc(e.message || e) + '</p><button class="ghost" id="retryLoad" type="button">もう一度読み込む</button></div></div>';
+    const rb = $('retryLoad'); if(rb) rb.onclick = boot;
+    return;
+  }
+  renderTrends();
+}
+async function initAuth(){
+  const sess = await sb.auth.getSession();
+  sbUser = sess.data.session ? sess.data.session.user : null;
+  let booted = false;
+  sb.auth.onAuthStateChange(async (ev, session) => {
+    sbUser = session ? session.user : null;
+    if(ev === 'SIGNED_OUT'){ showAuth(); return; }
+    if(sbUser && !booted){ booted = true; await boot(); }
+  });
+  if(sbUser){ booted = true; await boot(); }
+  else showAuth();
+}
+if(sb){
+  $('authSignIn').onclick = async () => {
+    $('authMsg').textContent = '';
+    const r = await sb.auth.signInWithPassword({ email: $('authEmail').value.trim(), password: $('authPass').value });
+    if(r.error){ $('authMsg').textContent = 'ログインできませんでした: ' + r.error.message; return; }
+    sbUser = r.data.user;
+    await boot();
+  };
+  $('authSignOut').onclick = async () => { await sb.auth.signOut(); showAuth(); };
+  initAuth().catch(e => { showAuth(); $('authMsg').textContent = '初期化に失敗しました: ' + (e.message || e); });
+} else {
+  showAuth();
+}
+</script>
+</body>
+</html>

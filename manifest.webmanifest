@@ -1,0 +1,1 @@
+{"background_color":"#F3F7FD","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"app-icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"app-icon-512.png","type":"image/png"}],"name":"最近のはやり","short_name":"最近のはやり","start_url":"./index.html","theme_color":"#F3F7FD"}
